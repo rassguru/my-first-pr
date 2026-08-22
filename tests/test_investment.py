@@ -3,7 +3,12 @@ import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from investment import future_value, compound_interest, total_return
+from investment import (
+    future_value,
+    compound_interest,
+    total_return,
+    future_value_of_contributions,
+)
 
 
 def test_future_value():
@@ -25,3 +30,12 @@ def test_total_return_gain():
 
 def test_total_return_loss():
     assert total_return(1000, 800) == -0.2
+
+
+def test_future_value_of_contributions_zero_rate():
+    assert future_value_of_contributions(100, 0, 10) == 12000
+
+
+def test_future_value_of_contributions_with_growth():
+    result = future_value_of_contributions(500, 0.07, 30)
+    assert round(result, 2) == 609985.5
