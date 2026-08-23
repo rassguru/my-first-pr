@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
 from investment import future_value
 
+from leaderboard import print_leaderboard, record_score
+
 DIFFICULTIES = {
     "1": ("Easy", (500, 5000), (0.02, 0.08), (1, 10)),
     "2": ("Medium", (1000, 50000), (0.02, 0.15), (1, 20)),
@@ -100,6 +102,12 @@ def play():
     print(f"Average: {average_score:.1f}/100")
     print(f"Best streak: {best_streak}")
     print(f"Rank: {rank_for(average_score)}")
+
+    player = input("\nEnter your name for the leaderboard (blank to skip): ").strip()
+    if player:
+        record_score("compound_guess", player, total_score)
+    print()
+    print_leaderboard("compound_guess")
 
 
 if __name__ == "__main__":
